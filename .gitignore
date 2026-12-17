@@ -1,0 +1,7 @@
+/.env
+
+# デプロイの準備ができるまでGitHub Actionsのワークフローをコミットしない
+.github/workflows/
+
+# READMEはGitで管理しない
+/README.md

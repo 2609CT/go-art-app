@@ -1,0 +1,5 @@
+/tmp/
+
+# 開発環境でアップロードされたファイルをGit管理から除外する
+/uploads/*
+!/uploads/.gitkeep
