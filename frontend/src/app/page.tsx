@@ -1,5 +1,6 @@
 import { getAuthUser } from '@/lib/auth';
 import Link from 'next/link';
+import MapView from '@/components/MapView';
 
 // クエリパラメータに応じて表示するメッセージ
 const messages: Record<string, string> = {
@@ -37,6 +38,9 @@ export default async function HomePage({
             してください。
           </p>
         )}
+        <div className="max-w-3xl mx-auto mt-8 text-left">
+          <MapView />
+        </div>
       </main>
     </>
   );
