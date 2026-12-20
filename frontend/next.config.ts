@@ -5,6 +5,7 @@ const backendURL = isProd ? process.env.API_BASE_URL : "http://backend:8080";
 
 const nextConfig: NextConfig = {
   output: 'standalone',
+  transpilePackages: ["leaflet"],
   async rewrites() {
     return [
       {

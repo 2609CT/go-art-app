@@ -35,7 +35,7 @@ export default function MapView() {
           '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
       }).addTo(map);
 
-      // マーカーの画像
+      // マーカーの画像（.srcで読み込むにはnext.config.tsのtranspilePackagesが必要）
       const icon = L.icon({
         iconUrl: markerIcon.src,
         iconRetinaUrl: markerIcon2x.src,
