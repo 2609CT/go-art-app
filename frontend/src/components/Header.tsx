@@ -64,9 +64,14 @@ export default function Header({ user }: HeaderProps) {
                     マイページ
                   </Link>
                   {user.isAdmin && (
-                    <Link href="/admin/users" onClick={closeMenu} className={menuItemStyle}>
-                      管理画面
-                    </Link>
+                    <>
+                      <Link href="/admin/users" onClick={closeMenu} className={menuItemStyle}>
+                        ユーザー管理
+                      </Link>
+                      <Link href="/admin/museums" onClick={closeMenu} className={menuItemStyle}>
+                        美術館管理
+                      </Link>
+                    </>
                   )}
                   <form method="POST" action="/api/auth/logout">
                     <button type="submit" className={`${menuItemStyle} w-full text-left`}>

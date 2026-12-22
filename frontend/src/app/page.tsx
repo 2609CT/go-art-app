@@ -1,6 +1,7 @@
 import { getAuthUser } from '@/lib/auth';
 import Link from 'next/link';
 import MapView from '@/components/MapView';
+import { getMuseums } from '@/lib/museums';
 
 // クエリパラメータに応じて表示するメッセージ
 const messages: Record<string, string> = {
@@ -18,6 +19,7 @@ export default async function HomePage({
   const params = await searchParams;
   const message = Object.keys(messages).find((key) => params[key]);
   const user = await getAuthUser();
+  const museums = await getMuseums();
 
   return (
     <>
@@ -39,7 +41,11 @@ export default async function HomePage({
           </p>
         )}
         <div className="max-w-3xl mx-auto mt-8 text-left">
-          <MapView />
+          {museums ? (
+            <MapView museums={museums} />
+          ) : (
+            <p className="text-red-600">美術館の情報を取得できませんでした。</p>
+          )}
         </div>
       </main>
     </>

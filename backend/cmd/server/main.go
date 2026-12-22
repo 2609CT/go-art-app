@@ -71,10 +71,9 @@ func main() {
 			})
 		})
 
-
 		api.POST("/users", handler.RegisterUserHandler)
 
-
+		api.GET("/museums", handler.ListMuseumsHandler)
 
 		auth := api.Group("/auth")
 		{
