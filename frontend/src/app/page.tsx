@@ -43,7 +43,7 @@ export default async function HomePage({
             してください。
           </p>
         )}
-        <div className="max-w-3xl mx-auto mt-8 text-left">
+        <div className="mt-8 text-left">
           {museums ? (
             <MapView museums={museums} />
           ) : (

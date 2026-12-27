@@ -2,6 +2,7 @@ package handler
 
 import (
 	"database/sql"
+	"errors"
 	"log"
 	"net/http"
 	"strconv"
@@ -9,6 +10,7 @@ import (
 
 	"github.com/2609CT/go-art-app/backend/internal/database"
 	"github.com/gin-gonic/gin"
+	"github.com/go-sql-driver/mysql"
 )
 
 type Museum struct {
@@ -217,9 +219,16 @@ func DeleteMuseumHandler(c *gin.Context) {
 	`
 	result, err := db.Exec(deleteQuery, id)
 	if err != nil {
-		log.Printf("ミュージアム削除エラー: %v", err)
-		c.JSON(http.StatusInternalServerError, gin.H{"error": "サーバーエラーが発生しました"})
-		return
+		var mysqlErr *mysql.MySQLError
+		if errors.As(err, &mysqlErr) && mysqlErr.Number == 1451 {
+			log.Printf("ミュージアム削除エラー（外部キー制約違反）: %v", err)
+			c.JSON(http.StatusConflict, gin.H{"error": "この美術館には作品が関連付けられているため、削除できません"})
+			return
+		} else {
+			log.Printf("ミュージアム削除エラー: %v", err)
+			c.JSON(http.StatusInternalServerError, gin.H{"error": "サーバーエラーが発生しました"})
+			return
+		}
 	}
 	rowsAffected, err := result.RowsAffected()
 	if err != nil {

@@ -65,9 +65,14 @@ export default function MapView({ museums }: { museums: Museum[] }) {
 
       // 美術館ごとにマーカーと吹き出しを追加
       for (const museum of museums) {
-        L.marker([museum.latitude, museum.longitude], { icon, alt: museum.name })
+        const marker = L.marker([museum.latitude, museum.longitude], { icon, alt: museum.name })
           .addTo(map)
           .bindPopup(createPopup(museum));
+
+        // カーソルを合わせたときに吹き出しを開く
+        marker.on('mouseover', () => marker.openPopup());
+        // クリックで閉じてしまわないように、クリックでも開くだけにする
+        marker.off('click').on('click', () => marker.openPopup());
       }
 
       // すべてのマーカーが収まるように表示範囲を合わせる
@@ -89,7 +94,7 @@ export default function MapView({ museums }: { museums: Museum[] }) {
   return (
     <div
       ref={containerRef}
-      className="relative z-0 h-[400px] w-full rounded-lg"
+      className="relative z-0 h-[400px] md:h-[600px] w-full rounded-lg"
     />
   );
 }

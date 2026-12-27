@@ -77,6 +77,7 @@ func main() {
 		api.GET("/museums/:id", handler.GetMuseumHandler)
 
 		api.GET("/artworks", handler.ListArtworksHandler)
+		api.GET("/artworks/:id", handler.GetArtworkHandler)
 
 		auth := api.Group("/auth")
 		{
