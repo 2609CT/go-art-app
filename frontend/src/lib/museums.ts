@@ -6,7 +6,7 @@ export type Museum = {
   city: string;
   latitude: number;
   longitude: number;
-  description: string;
+  description: string | null;
 };
 
 const apiUrl = process.env.API_BASE_URL || 'http://backend:8080';

@@ -1,8 +1,10 @@
 package handler
 
 import (
+	"database/sql"
 	"log"
 	"net/http"
+	"strconv"
 
 	"github.com/2609CT/go-art-app/backend/internal/database"
 	"github.com/gin-gonic/gin"
@@ -15,7 +17,7 @@ type Museum struct {
 	City        string  `json:"city"`
 	Latitude    float64 `json:"latitude"`
 	Longitude   float64 `json:"longitude"`
-	Description string  `json:"description"`
+	Description *string `json:"description"`
 }
 
 func ListMuseumsHandler(c *gin.Context) {
@@ -44,4 +46,33 @@ func ListMuseumsHandler(c *gin.Context) {
 		return
 	}
 	c.JSON(http.StatusOK, museums)
+}
+
+// Get指定されたIDのミュージアム情報を取得するハンドラ
+func GetMuseumHandler(c *gin.Context) {
+	idstr := c.Param("id")
+	id, err := strconv.Atoi(idstr)
+	if err != nil {
+		log.Printf("ミュージアムIDの変換エラー: %v", err)
+		c.JSON(http.StatusBadRequest, gin.H{"error": "無効なミュージアムIDです"})
+		return
+	}
+
+	db := database.GetDB()
+	query := db.QueryRow("SELECT id, name, country, city, latitude, longitude, description FROM museums WHERE id = ?", id)
+
+	var m Museum
+
+	if err := query.Scan(&m.ID, &m.Name, &m.Country, &m.City, &m.Latitude, &m.Longitude, &m.Description); err != nil {
+		if err == sql.ErrNoRows {
+			log.Printf("ミュージアムが見つかりません: ID=%d", id)
+			c.JSON(http.StatusNotFound, gin.H{"error": "ミュージアムが見つかりません"})
+			return
+		} else {
+			log.Printf("ミュージアム取得エラー: %v", err)
+			c.JSON(http.StatusInternalServerError, gin.H{"error": "サーバーエラーが発生しました"})
+			return
+		}
+	}
+	c.JSON(http.StatusOK, m)
 }

@@ -28,12 +28,12 @@ export default function MuseumForm({ museum }: { museum?: Museum }) {
       city: text('city'),
       latitude: Number(text('latitude')),
       longitude: Number(text('longitude')),
-      description: text('description'),
+      description: text('description') || null, // 空ならnullを送る
     };
 
     // 入力チェック（空白だけの入力を防ぐ）
-    if (!body.name || !body.country || !body.city || !body.description) {
-      setErrorMessage('すべての項目を入力してください。');
+    if (!body.name || !body.country || !body.city) {
+      setErrorMessage('説明以外の項目をすべて入力してください。');
       return;
     }
 
@@ -94,9 +94,9 @@ export default function MuseumForm({ museum }: { museum?: Museum }) {
         />
       </div>
       <div>
-        <label className={labelStyle} htmlFor="description">説明</label>
-        <textarea id="description" name="description" required rows={4}
-          defaultValue={museum?.description} className={inputStyle}
+        <label className={labelStyle} htmlFor="description">説明（任意）</label>
+        <textarea id="description" name="description" rows={4}
+          defaultValue={museum?.description ?? ''} className={inputStyle}
         />
       </div>
 
