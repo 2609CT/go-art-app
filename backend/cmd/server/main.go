@@ -100,6 +100,9 @@ func main() {
 		admin.Use(middleware.AdminAuthMiddleware())
 		{
 			admin.GET("/admin/users", handler.AdminListUsersHandler)
+			admin.POST("/admin/museums", handler.CreateMuseumHandler)
+			admin.PUT("/admin/museums/:id", handler.UpdateMuseumHandler)
+			admin.DELETE("/admin/museums/:id", handler.DeleteMuseumHandler)
 		}
 	}
 

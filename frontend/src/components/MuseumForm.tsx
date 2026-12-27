@@ -8,6 +8,8 @@ import type { Museum } from '@/lib/museums';
 const inputStyle = 'w-full border border-gray-300 px-3 py-2 rounded-sm focus:ring-2 focus:ring-indigo-500';
 // ラベルの共通スタイル
 const labelStyle = 'block font-bold mb-1';
+// バッジの共通スタイル
+const badgeStyle = 'ml-2 px-2 py-0.5 bg-red-500 text-white text-xs font-semibold rounded-md';
 
 // 美術館フォーム（museumがあれば編集、なければ登録）
 export default function MuseumForm({ museum }: { museum?: Museum }) {
@@ -64,31 +66,31 @@ export default function MuseumForm({ museum }: { museum?: Museum }) {
       {errorMessage && <p className="text-red-600 text-center">{errorMessage}</p>}
 
       <div>
-        <label className={labelStyle} htmlFor="name">美術館名</label>
+        <label className={labelStyle} htmlFor="name">美術館名<span className={badgeStyle}>必須</span></label>
         <input type="text" id="name" name="name" required maxLength={255}
           defaultValue={museum?.name} className={inputStyle}
         />
       </div>
       <div>
-        <label className={labelStyle} htmlFor="country">国</label>
+        <label className={labelStyle} htmlFor="country">国<span className={badgeStyle}>必須</span></label>
         <input type="text" id="country" name="country" required maxLength={100}
           defaultValue={museum?.country} className={inputStyle}
         />
       </div>
       <div>
-        <label className={labelStyle} htmlFor="city">都市</label>
+        <label className={labelStyle} htmlFor="city">都市<span className={badgeStyle}>必須</span></label>
         <input type="text" id="city" name="city" required maxLength={100}
           defaultValue={museum?.city} className={inputStyle}
         />
       </div>
       <div>
-        <label className={labelStyle} htmlFor="latitude">緯度（-90〜90）</label>
+        <label className={labelStyle} htmlFor="latitude">緯度<span className={badgeStyle}>必須</span></label>
         <input type="number" id="latitude" name="latitude" required min={-90} max={90} step="any"
           defaultValue={museum?.latitude} className={inputStyle}
         />
       </div>
       <div>
-        <label className={labelStyle} htmlFor="longitude">経度（-180〜180）</label>
+        <label className={labelStyle} htmlFor="longitude">経度<span className={badgeStyle}>必須</span></label>
         <input type="number" id="longitude" name="longitude" required min={-180} max={180} step="any"
           defaultValue={museum?.longitude} className={inputStyle}
         />
