@@ -21,7 +21,10 @@ function createPopup(museum: Museum) {
   place.textContent = `${museum.country}・${museum.city}`;
   const description = document.createElement('div');
   description.textContent = museum.description;
-  root.append(name, place, description);
+  const link = document.createElement('a');
+  link.href = `/artworks?museumId=${museum.id}`;
+  link.textContent = '作品を見る';
+  root.append(name, place, description, link);
   return root;
 }
 

@@ -1,7 +1,9 @@
 import { getAuthUser } from '@/lib/auth';
 import Link from 'next/link';
 import MapView from '@/components/MapView';
+import ArtworkList from '@/components/ArtworkList';
 import { getMuseums } from '@/lib/museums';
+import { getArtworks } from '@/lib/artworks';
 
 // クエリパラメータに応じて表示するメッセージ
 const messages: Record<string, string> = {
@@ -20,6 +22,7 @@ export default async function HomePage({
   const message = Object.keys(messages).find((key) => params[key]);
   const user = await getAuthUser();
   const museums = await getMuseums();
+  const artworks = await getArtworks();
 
   return (
     <>
@@ -47,6 +50,14 @@ export default async function HomePage({
             <p className="text-red-600">美術館の情報を取得できませんでした。</p>
           )}
         </div>
+        <section className="mt-12 text-left">
+          <h2>ギャラリー</h2>
+          {artworks ? (
+            <ArtworkList artworks={artworks} />
+          ) : (
+            <p className="text-red-600">作品の情報を取得できませんでした。</p>
+          )}
+        </section>
       </main>
     </>
   );

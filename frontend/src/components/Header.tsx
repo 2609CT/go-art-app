@@ -46,6 +46,9 @@ export default function Header({ user }: HeaderProps) {
             <li className="mb-0">
               <Link href="/" className="block px-6 py-2 hover:bg-gray-200 rounded-sm">ホーム</Link>
             </li>
+            <li className="mb-0">
+              <Link href="/artworks" className="block px-6 py-2 hover:bg-gray-200 rounded-sm">作品</Link>
+            </li>
           </ul>
         </nav>
 
