@@ -20,7 +20,7 @@ export default async function ArtworkPage({
           ← 作品一覧に戻る
         </Link>
       </div>
-      <Image src={artwork.imagePath} alt={`${artwork.title}（仮の画像）`} width={600} height={400}
+      <Image src={artwork.imagePath} alt={artwork.title} width={600} height={400}
         className="w-full h-auto rounded-xl mb-6"
       />
       <h1>{artwork.title}</h1>

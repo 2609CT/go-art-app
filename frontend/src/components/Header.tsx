@@ -74,6 +74,9 @@ export default function Header({ user }: HeaderProps) {
                       <Link href="/admin/museums" onClick={closeMenu} className={menuItemStyle}>
                         美術館管理
                       </Link>
+                      <Link href="/admin/artworks" onClick={closeMenu} className={menuItemStyle}>
+                        作品管理
+                      </Link>
                     </>
                   )}
                   <form method="POST" action="/api/auth/logout">

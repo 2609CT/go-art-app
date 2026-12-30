@@ -106,6 +106,8 @@ func main() {
 			admin.POST("/admin/museums", handler.CreateMuseumHandler)
 			admin.PUT("/admin/museums/:id", handler.UpdateMuseumHandler)
 			admin.DELETE("/admin/museums/:id", handler.DeleteMuseumHandler)
+
+			admin.POST("/admin/artworks", handler.CreateArtworkHandler)
 		}
 	}
 
